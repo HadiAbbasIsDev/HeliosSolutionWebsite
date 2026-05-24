@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  :root {
+    --background: #f4f0ec;
+    --foreground: #1a1918;
+    --card: #e6decb;
+    --card-foreground: #1a1918;
+    --popover: #e6decb;
+    --popover-foreground: #1a1918;
+    --primary: #1a1918;
+    --primary-foreground: #f4f0ec;
+    --secondary: #e6decb;
+    --secondary-foreground: #1a1918;
+    --muted: #e6decb;
+    --muted-foreground: #6b665f;
+    --accent: #e6decb;
+    --accent-foreground: #1a1918;
+    --destructive: #991b1b;
+    --destructive-foreground: #f4f0ec;
+    --border: #d4ccba;
+    --input: #d4ccba;
+    --ring: #1a1918;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: #1c1b1a;
+    --foreground: #f4f0eb;
+    --card: #272522;
+    --card-foreground: #f4f0eb;
+    --popover: #272522;
+    --popover-foreground: #f4f0eb;
+    --primary: #e5dec8;
+    --primary-foreground: #1c1b1a;
+    --secondary: #2d2b27;
+    --secondary-foreground: #f4f0eb;
+    --muted: #2d2b27;
+    --muted-foreground: #a39c92;
+    --accent: #2d2b27;
+    --accent-foreground: #f4f0eb;
+    --destructive: #7f1d1d;
+    --destructive-foreground: #f4f0eb;
+    --border: #3b3834;
+    --input: #3b3834;
+    --ring: #a39c92;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
