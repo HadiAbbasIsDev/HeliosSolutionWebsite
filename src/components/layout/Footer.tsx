@@ -1,4 +1,6 @@
 import Link from "next/link"
+import Image from "next/image"
+import helioxLogo from "@/app/helioxImg.png"
 
 const footerLinks = {
   company: [
@@ -8,10 +10,10 @@ const footerLinks = {
     { name: "Blog", href: "/blog" },
   ],
   services: [
-    { name: "Enterprise AI", href: "/services" },
-    { name: "Custom Models", href: "/custom-models" },
-    { name: "AI Automation", href: "/services" },
-    { name: "Security & Governance", href: "/security" },
+    { name: "AI for Business", href: "/services" },
+    { name: "Tailored AI", href: "/custom-models" },
+    { name: "Task Automation", href: "/services" },
+    { name: "Safety & Privacy", href: "/security" },
   ],
   legal: [
     { name: "Privacy Policy", href: "/privacy" },
@@ -25,11 +27,18 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
           <div className="col-span-2 lg:col-span-2">
-            <Link href="/" className="inline-block mb-4">
+            <Link href="/" className="inline-flex items-center gap-2 mb-4">
+              <Image
+                src={helioxLogo}
+                alt="Heliox logo"
+                width={36}
+                height={36}
+                className="h-8 w-8 object-contain rounded-md"
+              />
               <span className="text-2xl font-bold tracking-tight">Heliox</span>
             </Link>
             <p className="text-muted-foreground text-sm max-w-sm mb-6">
-              Empowering enterprise transformation through secure, scalable, and sophisticated AI solutions. We build the future of automated operations.
+              Helping businesses of all sizes use AI to save time, cut costs, and serve customers better — safely and simply.
             </p>
           </div>
           
@@ -77,9 +86,8 @@ export function Footer() {
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Heliox AI Inc. All rights reserved.
           </p>
-          <div className="flex bg-secondary rounded-full px-4 py-1.5 border">
-             <span className="text-xs font-mono text-muted-foreground">SOC2 Type II Certified</span>
-          </div>
+         
+        
         </div>
       </div>
     </footer>

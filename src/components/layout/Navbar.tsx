@@ -2,12 +2,14 @@
 
 import * as React from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/ThemeToggle"
+import helioxLogo from "@/app/helioxImg.png"
 
 const navItems = [
   { name: "Services", path: "/services" },
@@ -39,8 +41,16 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex h-16 md:h-20 items-center justify-between">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center space-x-2">
-              <span className="text-xl md:text-2xl font-semibold tracking-tighter hover:opacity-80 transition-opacity">
+            <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <Image
+                src={helioxLogo}
+                alt="Heliox logo"
+                width={40}
+                height={40}
+                priority
+                className="h-9 w-9 md:h-10 md:w-10 object-contain rounded-md"
+              />
+              <span className="text-xl md:text-2xl font-semibold tracking-tighter">
                 Heliox
               </span>
             </Link>

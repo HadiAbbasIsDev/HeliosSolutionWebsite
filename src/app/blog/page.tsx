@@ -3,16 +3,16 @@ import { ArrowRight } from "lucide-react"
 
 export default function BlogPage() {
   const posts = [
-    { title: "Securing LLMs in Zero-Trust Environments", date: "May 12, 2026", category: "Security" },
-    { title: "The Economic Impact of Agentic Middle-management", date: "April 28, 2026", category: "Strategy" },
-    { title: "Optimizing Vector Retrieves for 1B+ Document DBs", date: "April 15, 2026", category: "Engineering" }
+    { title: "How We Keep Your AI Safe and Secure", date: "May 12, 2026", category: "Security" },
+    { title: "How AI Assistants Save Your Business Time and Money", date: "April 28, 2026", category: "Strategy" },
+    { title: "Finding the Right Answer in Millions of Documents", date: "April 15, 2026", category: "Behind the Scenes" }
   ]
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
       <AnimatedSection direction="up" className="max-w-3xl mb-16">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Research & Intelligence</h1>
-        <p className="text-xl text-muted-foreground">Technical deep-dives, strategic insights, and engineering updates from the Heliox team.</p>
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">News & Insights</h1>
+        <p className="text-xl text-muted-foreground">Helpful articles, ideas, and updates from the Heliox team — written in plain English.</p>
       </AnimatedSection>
 
       <div className="divide-y divide-foreground/10 border-t border-foreground/10">

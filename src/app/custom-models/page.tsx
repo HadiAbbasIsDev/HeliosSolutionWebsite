@@ -8,9 +8,9 @@ export default function CustomModelsPage() {
         <div className="inline-flex items-center justify-center p-4 bg-muted border rounded-full mb-8">
            <BrainCircuit className="w-8 h-8 text-primary" />
         </div>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8">Custom Model Development</h1>
+        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8">AI Built Around Your Business</h1>
         <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-          Off-the-shelf APIs fail at edge cases. We fine-tune and distill open-weights models specifically on your operational data to achieve superhuman accuracy on domain-specific tasks.
+          Generic AI tools often get the details wrong. We build AI around your business — trained on your own information — so it truly understands your work and gives accurate, dependable answers every time.
         </p>
       </AnimatedSection>
     </div>

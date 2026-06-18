@@ -6,9 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 
 
 export const metadata: Metadata = {
-  title: "Heliox | Enterprise AI Solutions",
-  description: "Sophisticated AI models, security, and transformation for the modern enterprise.",
-  keywords: ["AI Consulting", "Enterprise AI", "LLM Integration", "RAG Systems", "AI Security"],
+  title: "Heliox | Simple, Safe AI for Your Business",
+  description: "Easy-to-use AI tools that save your team time, cut costs, and keep your information safe — no tech knowledge needed.",
+  keywords: ["AI for business", "AI consulting", "business automation", "AI tools", "AI security"],
   authors: [{ name: "Heliox Technologies" }],
 };
 
@@ -23,7 +23,10 @@ export default function RootLayout({
       className="antialiased"
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/10">
+      <body
+        className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/10"
+        suppressHydrationWarning
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

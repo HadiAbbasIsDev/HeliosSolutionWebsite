@@ -6,19 +6,19 @@ export default function ContactPage() {
     <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
         <AnimatedSection direction="left">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Partner With Us</h1>
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Let's Talk</h1>
           <p className="text-xl text-muted-foreground mb-8">
-            Our architecture and strategy consulting teams are ready to discuss your enterprise requirements.
-            Fill out the form to schedule a technical discovery session.
+            We'd love to hear about your business and what you're hoping to achieve.
+            Fill out the form and we'll set up a free, friendly call — no tech knowledge needed.
           </p>
           <div className="space-y-6 text-muted-foreground">
+
             <div>
-              <p className="font-semibold text-foreground">Global Headquarters</p>
-              <p>100 Enterprise Way, Suite 400<br />San Francisco, CA 94107</p>
-            </div>
-            <div>
-              <p className="font-semibold text-foreground">Direct Inquiries</p>
-              <p>partnerships@helioxSolutionAI.com<br />+92 (33) 62615506 </p>
+              <p className="font-semibold text-foreground">Contact Us</p>
+              <p>hadiabbas.offical@gmail.com</p>
+              <p>ashartanveercs@gmail.com</p><br />
+
+              <p>+92 (33) 62615506 </p>
             </div>
           </div>
         </AnimatedSection>
@@ -37,7 +37,7 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium">Work Email</label>
+              <label htmlFor="email" className="text-sm font-medium">Email</label>
               <input id="email" type="email" className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" placeholder="jane@company.com" required />
             </div>
 
@@ -47,12 +47,12 @@ export default function ContactPage() {
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-medium">Project Scope</label>
-              <textarea id="message" className="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" placeholder="Describe your operational goals..." required />
+              <label htmlFor="message" className="text-sm font-medium">How can we help?</label>
+              <textarea id="message" className="flex min-h-[120px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" placeholder="Tell us a bit about your business and what you'd like to do..." required />
             </div>
 
-            <Button type="submit" variant="premium" className="w-full h-12 text-base">Request Consultation</Button>
-            <p className="text-xs text-muted-foreground text-center">By submitting, you agree to our Privacy Policy and Enterprise Service Terms.</p>
+            <Button type="submit" variant="premium" className="w-full h-12 text-base">Send Message</Button>
+            <p className="text-xs text-muted-foreground text-center">By submitting, you agree to our Privacy Policy and Terms of Service.</p>
           </form>
         </AnimatedSection>
       </div>
