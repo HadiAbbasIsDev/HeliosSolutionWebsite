@@ -1,34 +1,94 @@
-import { AnimatedSection } from "@/components/ui/animated-section"
-import { Shield, Brain, Network, Cpu, Database, Blocks } from "lucide-react"
+import type { Metadata } from "next"
+import { Blocks, Brain, Cpu, Database, Network, Shield } from "lucide-react"
+import { PageHero } from "@/components/layout/PageHero"
+import { CtaBand } from "@/components/layout/CtaBand"
+import { Reveal } from "@/components/motion/reveal"
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Practical AI services from Heliox Solutions: custom AI, task automation, answers from your own data, security, and plain-English strategy.",
+}
+
+const services = [
+  {
+    number: "01",
+    icon: Brain,
+    title: "AI Tailored to You",
+    description:
+      "We shape today's best AI around your business so it gives accurate, relevant answers for the work you actually do.",
+  },
+  {
+    number: "02",
+    icon: Database,
+    title: "Answers From Your Files",
+    description:
+      "AI that pulls reliable answers straight from your own documents and data — kept safe, private, and cited.",
+  },
+  {
+    number: "03",
+    icon: Network,
+    title: "Hands-Free Task Automation",
+    description:
+      "Smart assistants that complete multi-step tasks for you, start to finish, with little to no manual work.",
+  },
+  {
+    number: "04",
+    icon: Shield,
+    title: "Safety & Protection",
+    description:
+      "We attack every system before launch and add safeguards so your AI stays secure, reliable, and plays by the rules.",
+  },
+  {
+    number: "05",
+    icon: Cpu,
+    title: "Faster, Lower-Cost Setup",
+    description:
+      "We fine-tune how your AI runs to make it quicker to respond and cut running costs by up to 60%.",
+  },
+  {
+    number: "06",
+    icon: Blocks,
+    title: "Where to Start With AI",
+    description:
+      "Friendly, plain-English advice to spot the best opportunities for AI in your business — plus a clear plan to get there.",
+  },
+]
 
 export default function ServicesPage() {
-  const services = [
-    { title: "AI Tailored to You", icon: Brain, desc: "We shape today's best AI around your business so it gives accurate, relevant answers for the work you actually do." },
-    { title: "Answers From Your Files", icon: Database, desc: "AI that pulls reliable answers straight from your own documents and data, kept safe and private." },
-    { title: "Hands-Free Task Automation", icon: Network, desc: "Smart assistants that complete multi-step tasks for you, start to finish, with little to no manual work." },
-    { title: "Safety & Protection", icon: Shield, desc: "We test every system thoroughly and add safeguards so your AI stays secure, reliable, and plays by the rules." },
-    { title: "Faster, Lower-Cost Setup", icon: Cpu, desc: "We fine-tune how your AI runs to make it quicker to respond and cut running costs by up to 60%." },
-    { title: "Where to Start With AI", icon: Blocks, desc: "Friendly, plain-English advice to spot the best opportunities for AI in your business, plus a clear plan to get there." }
-  ]
-
   return (
-    <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
-      <AnimatedSection direction="up" className="max-w-3xl mb-16">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Our Services</h1>
-        <p className="text-xl text-muted-foreground">Practical AI services that help your business save time, cut costs, and run more smoothly.</p>
-      </AnimatedSection>
+    <div>
+      <PageHero
+        eyebrow="Services"
+        title="Practical AI. *Real returns*."
+        description="Six ways we help your business save time, cut costs, and run smoother — each one measured, none of them fluff."
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((service, i) => (
-          <AnimatedSection key={i} delay={i * 0.1}>
-            <div className="border rounded-2xl p-8 bg-card h-full transition-shadow hover:shadow-lg">
-              <service.icon className="h-10 w-10 text-primary mb-6" />
-              <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-              <p className="text-muted-foreground">{service.desc}</p>
-            </div>
-          </AnimatedSection>
-        ))}
-      </div>
+      <section className="container mx-auto px-4 md:px-6 pb-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service, i) => (
+            <Reveal key={service.number} delay={(i % 3) * 0.08}>
+              <div className="group h-full rounded-2xl border bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl">
+                <div className="flex items-center justify-between mb-10">
+                  <service.icon className="h-8 w-8 text-ember" />
+                  <span className="font-mono text-sm text-muted-foreground">
+                    {service.number}
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <CtaBand
+        title="Not sure *where to start*?"
+        subtitle="That's what the free call is for. Bring your messiest process — we'll tell you if AI can fix it."
+      />
     </div>
   )
 }

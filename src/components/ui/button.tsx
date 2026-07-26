@@ -4,27 +4,28 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-foreground text-background shadow-sm hover:bg-foreground/90 hover:scale-[1.02]",
+          "bg-foreground text-background shadow-sm hover:bg-foreground/90 hover:-translate-y-0.5",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
-          "border border-input bg-background/50 backdrop-blur-sm shadow-sm hover:bg-accent hover:text-accent-foreground",
+          "border border-foreground/25 bg-transparent hover:border-foreground hover:bg-foreground/5",
         secondary:
           "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         premium:
-          "bg-[#d95c41] text-white dark:bg-[#e87056] dark:text-[#1a1918] shadow-md hover:shadow-lg hover:bg-[#c24f36] dark:hover:bg-[#f67b60] hover:-translate-y-0.5 border border-[#c24f36] dark:border-[#f67b60]",
+          "bg-ember text-ember-foreground shadow-md shadow-ember/25 hover:shadow-lg hover:shadow-ember/30 hover:-translate-y-0.5 hover:brightness-105",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-11 rounded-md px-8",
+        default: "h-10 px-5",
+        sm: "h-8 px-4 text-xs",
+        lg: "h-12 px-7 text-base",
+        xl: "h-14 px-9 text-base",
         icon: "h-9 w-9",
       },
     },

@@ -2,20 +2,21 @@
 
 import * as React from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/ThemeToggle"
-import helioxLogo from "@/app/helioxImg.png"
+import { Star } from "@/components/motion/star"
+import { Logo } from "@/components/brand/logo"
 
 const navItems = [
   { name: "Services", path: "/services" },
   { name: "Solutions", path: "/solutions" },
-  { name: "Case Studies", path: "/case-studies" },
+  { name: "Work", path: "/case-studies" },
   { name: "About", path: "/about" },
+  { name: "Blog", path: "/blog" },
 ]
 
 export function Navbar() {
@@ -25,72 +26,77 @@ export function Navbar() {
 
   React.useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20)
+    handleScroll()
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+
+  React.useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : ""
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [mobileMenuOpen])
 
   return (
     <header
       className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
-        isScrolled
-          ? "bg-background/70 backdrop-blur-md border-b border-white/10 dark:border-white/5"
+        isScrolled && !mobileMenuOpen
+          ? "bg-background/75 backdrop-blur-md border-b border-border/60"
           : "bg-transparent"
       )}
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex h-16 md:h-20 items-center justify-between">
-          <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <Image
-                src={helioxLogo}
-                alt="Heliox logo"
-                width={40}
-                height={40}
-                priority
-                className="h-9 w-9 md:h-10 md:w-10 object-contain rounded-md"
-              />
-              <span className="text-xl md:text-2xl font-semibold tracking-tighter">
-                Heliox
-              </span>
-            </Link>
-            
-            <nav className="hidden md:flex gap-6">
-              {navItems.map((item) => (
+          <Link
+            href="/"
+            className="group flex items-center gap-2.5 hover:opacity-90 transition-opacity"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <Logo className="h-9 w-9 md:h-10 md:w-10" />
+            <span className="font-display text-xl md:text-2xl font-semibold tracking-tighter">
+              Heliox<span className="text-ember">.</span>
+            </span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-1 rounded-full border border-border/70 bg-background/60 backdrop-blur-sm px-2 py-1.5">
+            {navItems.map((item) => {
+              const active = pathname === item.path
+              return (
                 <Link
                   key={item.path}
                   href={item.path}
                   className={cn(
-                    "text-sm font-medium transition-colors hover:text-foreground",
-                    pathname === item.path
-                      ? "text-foreground"
-                      : "text-foreground/60"
+                    "relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                    active ? "text-background" : "text-foreground/65 hover:text-foreground"
                   )}
                 >
-                  {item.name}
-                  {pathname === item.path && (
-                    <motion.div
-                      layoutId="navbar-indicator"
-                      className="h-[2px] bg-foreground mt-1 rounded-full"
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-foreground"
                       transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
                     />
                   )}
+                  <span className="relative z-10">{item.name}</span>
                 </Link>
-              ))}
-            </nav>
-          </div>
+              )
+            })}
+          </nav>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
             <ThemeToggle />
-            <Link href="/contact">
-              <Button variant="premium">Book Consultation</Button>
-            </Link>
+            <Button asChild variant="premium">
+              <Link href="/contact">Book a free call</Link>
+            </Button>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="md:hidden flex items-center gap-4">
+          {/* Mobile controls */}
+          <div className="md:hidden flex items-center gap-3">
             <ThemeToggle />
             <button
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               className="p-2 text-foreground/80 hover:text-foreground"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
@@ -100,36 +106,59 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Nav */}
-      {mobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          className="md:hidden absolute top-16 w-full border-b bg-background/95 backdrop-blur-md"
-        >
-          <div className="flex flex-col px-4 py-6 space-y-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "text-lg font-medium py-2",
-                  pathname === item.path ? "text-foreground" : "text-foreground/60"
-                )}
+      {/* Mobile overlay menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden fixed inset-0 top-16 z-40 bg-background flex flex-col"
+          >
+            <nav className="flex-1 flex flex-col justify-center px-6 gap-2">
+              {navItems.map((item, i) => (
+                <motion.div
+                  key={item.path}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.06 * i, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Link
+                    href={item.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex items-center gap-4 py-3 font-display text-4xl font-semibold tracking-tighter",
+                      pathname === item.path ? "text-ember" : "text-foreground"
+                    )}
+                  >
+                    <Star className="h-4 w-4 text-ember" />
+                    {item.name}
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.35 }}
+              className="px-6 pb-10 space-y-4"
+            >
+              <Button asChild variant="premium" size="xl" className="w-full">
+                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  Book a free call
+                </Link>
+              </Button>
+              <a
+                href="mailto:HelioxSolutions@protonmail.com"
+                className="block text-center font-mono text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                {item.name}
-              </Link>
-            ))}
-            <div className="pt-4 mt-2 border-t flex flex-col gap-4">
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="w-full" variant="premium">Book Consultation</Button>
-              </Link>
-            </div>
-          </div>
-        </motion.div>
-      )}
+                HelioxSolutions@protonmail.com
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

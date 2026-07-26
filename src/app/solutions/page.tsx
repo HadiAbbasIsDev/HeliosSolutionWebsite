@@ -1,38 +1,89 @@
-import { AnimatedSection } from "@/components/ui/animated-section"
-import { ArrowRight } from "lucide-react"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { PageHero } from "@/components/layout/PageHero"
+import { CtaBand } from "@/components/layout/CtaBand"
+import { Reveal } from "@/components/motion/reveal"
+
+export const metadata: Metadata = {
+  title: "Solutions",
+  description:
+    "Industry AI solutions from Heliox: banking & finance, healthcare, shipping & logistics, and legal.",
+}
+
+const solutions = [
+  {
+    number: "01",
+    title: "Banking & Finance",
+    description:
+      "Automatic checks for rules and risk, smarter ways to manage money, and tools that handle the paperwork — built for finance.",
+  },
+  {
+    number: "02",
+    title: "Healthcare",
+    description:
+      "Faster research, automatic sorting of medical paperwork, and safe, private ways to find the patient information you need.",
+  },
+  {
+    number: "03",
+    title: "Shipping & Logistics",
+    description:
+      "Smarter delivery routes, the right stock at the right time, and assistants that help manage suppliers automatically.",
+  },
+  {
+    number: "04",
+    title: "Legal",
+    description:
+      "Accurate contract reviews, fast searches through past cases, and automatic background checks — saving your team hours.",
+  },
+]
 
 export default function SolutionsPage() {
-  const solutions = [
-    { title: "Banking & Finance", desc: "Automatic checks for rules and risk, smarter ways to manage money, and tools that handle the paperwork — built for finance." },
-    { title: "Healthcare", desc: "Faster research, automatic sorting of medical paperwork, and safe, private ways to find the patient information you need." },
-    { title: "Shipping & Logistics", desc: "Smarter delivery routes, the right stock at the right time, and assistants that help manage suppliers automatically." },
-    { title: "Legal", desc: "Accurate contract reviews, fast searches through past cases, and automatic background checks — saving your team hours." }
-  ]
-
   return (
-    <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
-      <AnimatedSection direction="up" className="max-w-3xl mb-16">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Solutions for Your Industry</h1>
-        <p className="text-xl text-muted-foreground">AI built for the real, everyday challenges of your field — whatever business you're in.</p>
-      </AnimatedSection>
+    <div>
+      <PageHero
+        eyebrow="Solutions"
+        title="Built for *your industry*."
+        description="AI tuned to the real, everyday problems of your field — not a generic tool with your logo on it."
+      />
 
-      <div className="space-y-12">
-        {solutions.map((solution, i) => (
-          <AnimatedSection key={i} delay={i * 0.1} direction="up">
-            <div className="flex flex-col md:flex-row gap-8 items-start border-b pb-12 last:border-0 border-foreground/10">
-              <div className="md:w-1/3">
-                <h3 className="text-3xl font-bold">{solution.title}</h3>
-              </div>
-              <div className="md:w-2/3">
-                <p className="text-xl text-muted-foreground mb-6">{solution.desc}</p>
-                <button className="inline-flex items-center text-sm font-bold tracking-wide uppercase hover:text-primary transition-colors">
-                  Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </AnimatedSection>
-        ))}
-      </div>
+      <section className="container mx-auto px-4 md:px-6 pb-8">
+        <div className="border-t">
+          {solutions.map((solution, i) => (
+            <Reveal key={solution.number} delay={i * 0.06}>
+              <Link
+                href="/contact"
+                className="group grid md:grid-cols-[80px_1fr_auto] items-start md:items-center gap-4 md:gap-8 border-b py-10 md:py-14 transition-colors hover:bg-card/60 -mx-4 px-4 md:-mx-6 md:px-6"
+              >
+                <span className="font-mono text-sm text-ember">{solution.number}</span>
+                <div className="transition-transform duration-500 group-hover:translate-x-2">
+                  <h2 className="font-display text-3xl md:text-5xl font-semibold tracking-tight mb-3">
+                    {solution.title}
+                  </h2>
+                  <p className="text-lg text-muted-foreground max-w-2xl">
+                    {solution.description}
+                  </p>
+                </div>
+                <ArrowUpRight className="hidden md:block h-9 w-9 text-foreground/30 transition-all duration-500 group-hover:text-ember group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.2}>
+          <p className="pt-10 text-muted-foreground">
+            Different industry?{" "}
+            <Link href="/contact" className="text-foreground underline underline-offset-4 hover:text-ember transition-colors">
+              Talk to us anyway
+            </Link>{" "}
+            — the approach travels.
+          </p>
+        </Reveal>
+      </section>
+
+      <CtaBand
+        title="Your industry has *busywork*. We end it."
+        subtitle="Tell us where the hours go, and we'll show you what an AI system built for your field looks like."
+      />
     </div>
   )
 }

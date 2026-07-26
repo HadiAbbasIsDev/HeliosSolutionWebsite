@@ -1,68 +1,161 @@
-import Image from "next/image"
-import { AnimatedSection } from "@/components/ui/animated-section"
-import { PlayableImage } from "@/components/PlayableImage"
-import founder1 from "@/lib/founder1.png"
-import founder2 from "@/lib/founder2.png"
-import helioxFullLogo from "@/app/helioimg2.png"
+import type { Metadata } from "next"
+import { PageHero } from "@/components/layout/PageHero"
+import { CtaBand } from "@/components/layout/CtaBand"
+import { Reveal, TextReveal } from "@/components/motion/reveal"
+import { Marquee } from "@/components/motion/marquee"
+import { Counter } from "@/components/motion/counter"
+import { Eyebrow } from "@/components/ui/eyebrow"
+import { cn } from "@/lib/utils"
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Heliox Solutions is an applied AI studio — 40+ AI specialists making AI boringly reliable for real businesses.",
+}
+
+const values = [
+  {
+    title: "Plain language",
+    description: "If we can't explain it to you simply, we don't understand it well enough to build it.",
+  },
+  {
+    title: "Private by default",
+    description: "Your data trains your AI — never anyone else's. That's not a feature, it's the floor.",
+  },
+  {
+    title: "Ship in weeks",
+    description: "A working system in your hands beats a roadmap on a slide. We ship early and improve fast.",
+  },
+  {
+    title: "Prove it",
+    description: "Every project has a number attached — hours saved, costs cut. If we can't measure it, we don't sell it.",
+  },
+]
 
 export default function AboutPage() {
   return (
-    <div className="container mx-auto px-4 md:px-6 py-24 md:py-32">
-      <AnimatedSection direction="up" className="max-w-4xl mx-auto text-center mb-24">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8">About Heliox</h1>
-        <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-          We're a team that helps businesses put AI to work — turning powerful technology into simple, dependable tools you can actually use day to day.
-        </p>
-      </AnimatedSection>
+    <div>
+      <PageHero
+        eyebrow="About us"
+        title="We make AI *boringly reliable*."
+        description="Heliox Solutions is an applied AI studio. We turn powerful technology into simple, dependable tools that real teams actually use — every day, without thinking about it."
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 max-w-5xl mx-auto mb-32">
-        <AnimatedSection delay={0.1}>
-          <h2 className="text-3xl font-bold mb-6">Our Mission</h2>
-          <p className="text-lg text-muted-foreground mb-6">
-            We believe AI should make work easier for everyone — not just for tech experts.
-            Our goal is to give businesses smart tools that handle the busywork, so your team can spend time on what really matters.
-          </p>
-          <p className="text-lg text-muted-foreground">
-            Instead of one-size-fits-all software, we build AI that's tailored to your business and connected safely to your own information — kept private and secure at every step.
-          </p>
-        </AnimatedSection>
-
-        <AnimatedSection delay={0.2}>
-           <div className="aspect-square relative rounded-2xl overflow-hidden bg-white flex items-center justify-center border border-foreground/10">
-              <Image
-                src={helioxFullLogo}
-                alt="Heliox logo"
-                fill
-                priority
-                className="object-contain p-10 md:p-14"
-              />
-           </div>
-        </AnimatedSection>
-      </div>
-
-      {/* LEADERSHIP SECTION */}
-      <div className="max-w-5xl mx-auto pt-16 border-t border-foreground/10">
-        <AnimatedSection direction="up" className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">Meet the Team</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">The people behind Heliox.</p>
-        </AnimatedSection>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
-          <AnimatedSection delay={0.1} className="flex flex-col items-center text-center group">
-             <PlayableImage src={founder1} alt="Ashar Tanveer" />
-             <h3 className="text-2xl font-bold mb-2">Ashar Tanveer</h3>
-             <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-4">Co-Founder</p>
-             <p className="text-muted-foreground max-w-md">Over 5 years of experience building safe, reliable AI tools that help businesses find answers in their own information.</p>
-          </AnimatedSection>
-
-          <AnimatedSection delay={0.2} className="flex flex-col items-center text-center group">
-             <PlayableImage src={founder2} alt="Hadi Abbas" />
-             <h3 className="text-2xl font-bold mb-2">Hadi Abbas</h3>
-             <p className="text-primary font-semibold tracking-widest uppercase text-xs mb-4">Co-Founder</p>
-             <p className="text-muted-foreground max-w-md">Over 5 years of experience creating custom AI tools that take care of everyday tasks and help businesses run more smoothly.</p>
-          </AnimatedSection>
+      {/* Mission */}
+      <section className="container mx-auto px-4 md:px-6 py-10 md:py-16">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+          <Reveal>
+            <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tighter leading-tight">
+              <TextReveal text="AI should work for everyone — not just *tech experts*." />
+            </h2>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <div className="space-y-5 text-lg text-muted-foreground leading-relaxed">
+              <p>
+                Our goal is simple: give businesses smart tools that handle the busywork, so
+                your team can spend time on what actually matters.
+              </p>
+              <p>
+                Instead of one-size-fits-all software, we build AI that&apos;s tailored to
+                your business and connected safely to your own information — kept private
+                and secure at every step.
+              </p>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </section>
+
+      {/* Disciplines ticker */}
+      <section className="border-y py-5 md:py-6">
+        <Marquee
+          speed={30}
+          items={[
+            "Machine Learning Engineers",
+            "AI Researchers",
+            "Product Designers",
+            "Security Specialists",
+            "Data Engineers",
+            "Automation Architects",
+          ]}
+          itemClassName="text-xl md:text-2xl text-foreground/70"
+        />
+      </section>
+
+      {/* Team */}
+      <section className="container mx-auto px-4 md:px-6 py-24 md:py-32">
+        <Reveal>
+          <Eyebrow className="mb-6">The team</Eyebrow>
+        </Reveal>
+        <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tighter max-w-3xl mb-16">
+          <TextReveal text="The team behind *Heliox*." />
+        </h2>
+
+        {/* 40+ specialists band */}
+        <Reveal delay={0.15}>
+          <div className="rounded-2xl border bg-foreground text-background p-8 md:p-12 grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <Counter
+                value={40}
+                suffix="+"
+                className="font-display block text-7xl md:text-8xl font-bold tracking-tighter mb-4"
+              />
+              <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-tight mb-3">
+                AI specialists behind every project
+              </h3>
+              <p className="text-background/70 leading-relaxed max-w-md">
+                Engineers, researchers, security specialists, and designers — assembled
+                around your project and tailored to your needs. Whatever you&apos;re
+                building, the right specialists are already on the team.
+              </p>
+            </div>
+            <div className="grid grid-cols-10 gap-2.5">
+              {Array.from({ length: 40 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "aspect-square rounded-full transition-colors",
+                    i % 7 === 0 ? "bg-ember" : "bg-background/25"
+                  )}
+                />
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Values */}
+      <section className="bg-card/50 border-y py-24 md:py-32">
+        <div className="container mx-auto px-4 md:px-6">
+          <Reveal>
+            <Eyebrow className="mb-6">How we think</Eyebrow>
+          </Reveal>
+          <h2 className="font-display text-4xl md:text-6xl font-bold tracking-tighter max-w-3xl mb-16">
+            <TextReveal text="Four rules we *never* break." />
+          </h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {values.map((value, i) => (
+              <Reveal key={value.title} delay={i * 0.08}>
+                <div className="h-full rounded-2xl border bg-background p-8">
+                  <span className="font-mono text-sm text-ember block mb-8">
+                    0{i + 1}
+                  </span>
+                  <h3 className="font-display text-xl font-semibold tracking-tight mb-3">
+                    {value.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {value.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Come say *hello*."
+        subtitle="Whether you have a project in mind or just a hunch that AI could help — we'd love to hear about it."
+      />
     </div>
   )
 }
