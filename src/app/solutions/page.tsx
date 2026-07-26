@@ -6,9 +6,10 @@ import { CtaBand } from "@/components/layout/CtaBand"
 import { Reveal } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Custom AI & Automation Solutions by Industry",
   description:
-    "Industry AI solutions from Heliox: banking & finance, healthcare, shipping & logistics, and legal.",
+    "Custom AI and automation for small business and industry teams — banking, healthcare, logistics, and legal. See what fits, then book a free 1-hour Zoom call.",
+  alternates: { canonical: "/solutions" },
 }
 
 const solutions = [

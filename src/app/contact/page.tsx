@@ -1,24 +1,47 @@
 import type { Metadata } from "next"
+import { ArrowRight } from "lucide-react"
 import { PageHero } from "@/components/layout/PageHero"
 import { Reveal } from "@/components/motion/reveal"
 import { ContactForm } from "@/components/contact-form"
 import { Star } from "@/components/motion/star"
+import { Button } from "@/components/ui/button"
 import { CONTACT } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: { absolute: "Book a Free 1-Hour AI Consultation on Zoom" },
   description:
-    "Talk to Heliox Solutions. One free call, zero pressure — reach us at HelioxSolutions@protonmail.com.",
+    "The first hour is free: 60 minutes on Zoom with an AI specialist. We map one process, give an honest verdict, and send you a written plan. No obligation.",
+  alternates: {
+    canonical: "/contact",
+  },
 }
+
+const FREE_HOUR_CHECKLIST = [
+  "One full hour on Zoom with an AI specialist",
+  "We map one process in your business, end to end",
+  "An honest verdict on whether AI can fix it",
+  "A written plan either way — yours to keep",
+  "Zero obligation, no tech knowledge needed",
+]
 
 export default function ContactPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Contact"
-        title="Let's *talk*."
-        description="Tell us about your business and what you're hoping to achieve. We'll set up a free, friendly call — no tech knowledge needed, no pressure applied."
+        eyebrow="Free consultation"
+        title="Your first hour is *free*."
+        description="One hour on Zoom with an AI specialist. We map one process in your business, tell you honestly whether AI can fix it, and send you a written plan either way. Zero obligation."
       />
+
+      <section className="container mx-auto px-4 md:px-6 pb-14 md:pb-20">
+        <Reveal>
+          <Button asChild variant="premium" size="xl">
+            <a href="#book">
+              Book now <ArrowRight className="h-4 w-4" />
+            </a>
+          </Button>
+        </Reveal>
+      </section>
 
       <section className="container mx-auto px-4 md:px-6 pb-24 md:pb-32">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
@@ -81,12 +104,30 @@ export default function ContactPage() {
             </Reveal>
           </div>
 
-          {/* Form */}
-          <Reveal delay={0.15}>
-            <div className="rounded-2xl border bg-card p-8 md:p-10">
-              <ContactForm />
-            </div>
-          </Reveal>
+          {/* Free hour checklist + form */}
+          <div id="book" className="scroll-mt-28 space-y-6">
+            <Reveal delay={0.1}>
+              <div className="rounded-2xl border bg-card p-8">
+                <h2 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-5">
+                  Your free hour, exactly
+                </h2>
+                <ul className="space-y-3">
+                  {FREE_HOUR_CHECKLIST.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <Star className="h-4 w-4 text-ember shrink-0 mt-1" />
+                      <span className="text-sm text-foreground/80">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.15}>
+              <div className="rounded-2xl border bg-card p-8 md:p-10">
+                <ContactForm />
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
     </div>

@@ -11,9 +11,10 @@ import { AuthorBadge } from "@/components/blog/author-badge"
 import { blogPosts } from "@/lib/blog"
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "AI Blog: Plain-English Lessons From Real Projects",
   description:
-    "Notes from the Heliox studio — case stories, milestones, and lessons about practical AI, written in plain English.",
+    "Plain-English AI lessons from the Heliox studio: case stories, milestones, and what we learn building practical AI for real businesses. No jargon, no hype.",
+  alternates: { canonical: "/blog" },
 }
 
 export default function BlogPage() {

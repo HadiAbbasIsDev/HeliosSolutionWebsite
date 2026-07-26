@@ -3,11 +3,14 @@ import { Blocks, Brain, Cpu, Database, Network, Shield } from "lucide-react"
 import { PageHero } from "@/components/layout/PageHero"
 import { CtaBand } from "@/components/layout/CtaBand"
 import { Reveal } from "@/components/motion/reveal"
+import { JsonLd } from "@/components/seo/json-ld"
+import { SITE_URL, SITE_NAME } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "AI Development Services & Automation",
   description:
-    "Practical AI services from Heliox Solutions: custom AI, task automation, answers from your own data, security, and plain-English strategy.",
+    "Hire AI developers without the enterprise price tag. Affordable, high-quality custom AI, automation, and assistants — start with a free 1-hour consultation.",
+  alternates: { canonical: "/services" },
 }
 
 const services = [
@@ -55,9 +58,25 @@ const services = [
   },
 ]
 
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": services.map((service) => ({
+    "@type": "Service",
+    name: service.title,
+    description: service.description,
+    provider: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    areaServed: "Worldwide",
+  })),
+}
+
 export default function ServicesPage() {
   return (
     <div>
+      <JsonLd data={servicesJsonLd} />
       <PageHero
         eyebrow="Services"
         title="Practical AI. *Real returns*."

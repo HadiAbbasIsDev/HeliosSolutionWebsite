@@ -12,9 +12,10 @@ import { caseStudies } from "@/lib/content"
 const workDemos = [DemoDocs, DemoRoutes, DemoResearch]
 
 export const metadata: Metadata = {
-  title: "Case Studies",
+  title: "AI Case Studies With Measured Results",
   description:
-    "Real results from real businesses Heliox has helped with AI — measured in hours saved and costs cut.",
+    "Proof that quality AI work doesn't need a big-agency price: real case studies with hours saved and costs cut, measured and reported for every project.",
+  alternates: { canonical: "/case-studies" },
 }
 
 export default function CaseStudiesPage() {

@@ -8,9 +8,10 @@ import { Eyebrow } from "@/components/ui/eyebrow"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Affordable AI Development Team of 40+ Specialists",
   description:
-    "Heliox Solutions is an applied AI studio — 40+ AI specialists making AI boringly reliable for real businesses.",
+    "Heliox is an affordable AI development team of 40+ specialists who make AI boringly reliable for real businesses. Meet us on a free 1-hour Zoom consultation.",
+  alternates: { canonical: "/about" },
 }
 
 const values = [

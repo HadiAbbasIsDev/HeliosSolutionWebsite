@@ -8,12 +8,17 @@ import { CONTACT } from "@/lib/content"
 interface CtaBandProps {
   title?: string
   subtitle?: string
+  /** Set to false to hide the free-hour offer chips. Shown by default. */
+  showChips?: boolean
 }
+
+const OFFER_CHIPS = ["60 minutes", "On Zoom", "Free, no obligation"]
 
 /** Closing call-to-action shared by inner pages. */
 export function CtaBand({
   title = "Ready when *you* are.",
-  subtitle = "One free call. Zero pressure. We'll tell you honestly whether AI can pay for itself in your business.",
+  subtitle = "One free hour on Zoom with an AI specialist. Zero pressure. We'll tell you honestly whether AI can pay for itself in your business.",
+  showChips = true,
 }: CtaBandProps) {
   return (
     <section className="relative overflow-hidden border-t py-24 md:py-32 mt-24 md:mt-32">
@@ -26,13 +31,27 @@ export function CtaBand({
           <TextReveal text={title} />
         </h2>
         <Reveal delay={0.25}>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-10">{subtitle}</p>
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">{subtitle}</p>
         </Reveal>
+        {showChips && (
+          <Reveal delay={0.35}>
+            <ul className="flex flex-wrap items-center justify-center gap-3 mb-10">
+              {OFFER_CHIPS.map((chip) => (
+                <li
+                  key={chip}
+                  className="rounded-full border px-3 py-1 font-mono text-xs uppercase tracking-widest text-ember"
+                >
+                  {chip}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
         <Reveal delay={0.4}>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild variant="premium" size="xl">
               <Link href="/contact">
-                Book a free call <ArrowRight className="h-4 w-4" />
+                Book your free hour <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <a

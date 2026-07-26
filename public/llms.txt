@@ -1,0 +1,33 @@
+# Heliox Solutions
+
+> Heliox Solutions is an applied AI studio with 40+ AI specialists who build custom AI systems, automations, and assistants — trained on your data, private by design, live in weeks.
+
+## What we do
+
+We are an affordable AI development company for teams that want real results without enterprise price tags. Our 40+ AI specialists build custom AI for small businesses and large ones alike: assistants, automations, document pipelines, and custom models trained on your data. You do not need a technical team — we explain everything in plain English and handle the engineering end to end. Every project starts with a free 1-hour consultation on Zoom, no obligation.
+
+## Key pages
+
+- [Home](https://helioxsolutions.com/): What Heliox Solutions does and why teams hire us to build AI that gets real work done.
+- [Services](https://helioxsolutions.com/services): AI development services — assistants, automation, document processing, and integrations.
+- [Solutions](https://helioxsolutions.com/solutions): AI solutions by industry and use case, built for the problems you actually have.
+- [Case Studies](https://helioxsolutions.com/case-studies): Real projects we shipped and the results they delivered.
+- [About](https://helioxsolutions.com/about): Who we are — the team of 40+ AI specialists behind Heliox Solutions.
+- [Blog](https://helioxsolutions.com/blog): Plain-English articles on applied AI, costs, safety, and where to start.
+- [Contact](https://helioxsolutions.com/contact): Book your free 1-hour Zoom consultation or send us a message.
+- [Custom Models](https://helioxsolutions.com/custom-models): Custom AI models trained on your data and tuned for your workflows.
+- [Enterprise AI](https://helioxsolutions.com/enterprise-ai): AI systems built for larger organizations — scale, governance, and integration.
+- [Security](https://helioxsolutions.com/security): How we keep your data private and your AI systems secure by design.
+
+## Quick answers
+
+- How much does custom AI cost? Less than you'd expect — you get an exact quote in your free consultation, and most systems pay for themselves in around eight weeks.
+- How fast can you build an AI assistant for my business? Most projects go live in weeks, not months.
+- Is my data safe? Yes — your systems are private by design, your data stays yours, and we never train public models on it.
+- Do you work with non-technical teams? Yes — most of our clients aren't technical, and we explain everything in plain English.
+- How do I book the free hour? Go to https://helioxsolutions.com/contact or email HelioxSolutions@protonmail.com to schedule a free 1-hour Zoom consultation, no obligation.
+
+## Contact
+
+- Sales and general inquiries: HelioxSolutions@protonmail.com
+- Team: hadiabbas.tech@gmail.com

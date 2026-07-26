@@ -18,6 +18,8 @@ export type BlogPost = {
   excerpt: string
   category: string
   date: string
+  /** ISO 8601 date used for structured data and the sitemap */
+  dateISO: string
   readTime: string
   author: BlogAuthor
   image: string
@@ -37,6 +39,7 @@ export const blogPosts: BlogPost[] = [
       "National Bank Corp was spending thousands of hours a year reading compliance documents by hand. Here is the story of the six weeks that changed that.",
     category: "Case Story",
     date: "July 14, 2026",
+    dateISO: "2026-07-14",
     readTime: "6 min",
     author: mediaTeam,
     image: "/blog/bank-paperwork.jpg",
@@ -100,6 +103,7 @@ export const blogPosts: BlogPost[] = [
       "Global Logistics Ltd had trucks driving empty miles every single day. A route AI that reacts to traffic, weather, and demand changed the economics of their whole fleet.",
     category: "Case Story",
     date: "June 22, 2026",
+    dateISO: "2026-06-22",
     readTime: "5 min",
     author: mediaTeam,
     image: "/blog/delivery-routes.jpg",
@@ -158,6 +162,7 @@ export const blogPosts: BlogPost[] = [
       "We started as a handful of engineers who liked solving unglamorous problems. This month we crossed 40 AI specialists. Here is what that means and what it does not.",
     category: "News",
     date: "May 30, 2026",
+    dateISO: "2026-05-30",
     readTime: "4 min",
     author: wahaj,
     image: "/blog/forty-specialists.jpg",
@@ -213,6 +218,7 @@ export const blogPosts: BlogPost[] = [
       "Before anything we build goes live, we try to break it. A look inside our security process, written by the person who runs it.",
     category: "Security",
     date: "May 12, 2026",
+    dateISO: "2026-05-12",
     readTime: "6 min",
     author: anonymous,
     image: "/blog/ai-safety.jpg",
@@ -264,6 +270,7 @@ export const blogPosts: BlogPost[] = [
       "The honest math behind task automation: where the hours actually go, and what changes when an assistant finishes the job instead of starting it.",
     category: "Strategy",
     date: "April 28, 2026",
+    dateISO: "2026-04-28",
     readTime: "5 min",
     author: mediaTeam,
     image: "/blog/assistants-roi.jpg",
@@ -317,6 +324,7 @@ export const blogPosts: BlogPost[] = [
       "How we teach AI to search your own files and cite its sources, so you get the right answer instead of a confident guess.",
     category: "Behind the Scenes",
     date: "April 15, 2026",
+    dateISO: "2026-04-15",
     readTime: "7 min",
     author: wahaj,
     image: "/blog/millions-of-documents.jpg",
@@ -370,6 +378,7 @@ export const blogPosts: BlogPost[] = [
       "Ignore the hype cycle. Three questions that tell you exactly which part of your business AI should touch first.",
     category: "Strategy",
     date: "March 30, 2026",
+    dateISO: "2026-03-30",
     readTime: "4 min",
     author: wahaj,
     image: "/blog/where-to-start.jpg",
@@ -420,6 +429,7 @@ export const blogPosts: BlogPost[] = [
       "Generic models get the details wrong. A look at how a model tuned to your business stops guessing and starts helping.",
     category: "Behind the Scenes",
     date: "March 11, 2026",
+    dateISO: "2026-03-11",
     readTime: "5 min",
     author: anonymous,
     image: "/blog/your-data.jpg",

@@ -5,9 +5,10 @@ import { CtaBand } from "@/components/layout/CtaBand"
 import { Reveal } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
-  title: "Custom AI",
+  title: "Build a Private AI Model on Your Data",
   description:
-    "Heliox builds AI around your business — trained on your own information, so it gives accurate, dependable answers in your voice.",
+    "Build a private AI model on your own data — accurate answers in your voice, sources cited, live in weeks. Start with a free 1-hour Zoom consultation.",
+  alternates: { canonical: "/custom-models" },
 }
 
 const features = [

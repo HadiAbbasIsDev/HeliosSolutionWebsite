@@ -7,15 +7,31 @@ import { CONTACT } from "@/lib/content"
 const inputClasses =
   "flex w-full rounded-lg border border-input bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember/60 transition-shadow"
 
+const DIRECT_MAILTO = `mailto:${CONTACT.mainEmail}?subject=${encodeURIComponent(
+  "Booking my free 1-hour consultation"
+)}&body=${encodeURIComponent(
+  `Hi Heliox team,
+
+I would like to book the free 1-hour consultation on Zoom.
+
+My name:
+My company:
+What I want AI to take off my plate:
+Times that suit me:
+
+Thanks!`
+)}`
+
 /**
- * No-backend contact form: composes the message into a prefilled email
- * to the main Heliox inbox via the visitor's mail client.
+ * No-backend booking form: composes the request into a prefilled email
+ * to the main Heliox ProtonMail inbox via the visitor's mail client.
  */
 export function ContactForm() {
   const [form, setForm] = React.useState({
     name: "",
     email: "",
     company: "",
+    preferredTime: "",
     message: "",
   })
 
@@ -26,10 +42,20 @@ export function ContactForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const subject = encodeURIComponent(
-      `Project inquiry from ${form.name}${form.company ? ` (${form.company})` : ""}`
+      `Free 1-hour consultation booking — ${form.name}${form.company ? ` (${form.company})` : ""}`
     )
     const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\n\n${form.message}`
+      `Hi Heliox team,
+
+I would like to book the free 1-hour consultation on Zoom.
+
+Name: ${form.name}
+Email: ${form.email}
+Company: ${form.company || "-"}
+Times that suit me: ${form.preferredTime || "Flexible"}
+
+What I want AI to take off my plate:
+${form.message}`
     )
     window.location.href = `mailto:${CONTACT.mainEmail}?subject=${subject}&body=${body}`
   }
@@ -68,18 +94,33 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="space-y-2">
-        <label htmlFor="company" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          Company
-        </label>
-        <input
-          id="company"
-          name="company"
-          value={form.company}
-          onChange={handleChange}
-          className={inputClasses}
-          placeholder="Acme Corp"
-        />
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div className="space-y-2">
+          <label htmlFor="company" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            Company
+          </label>
+          <input
+            id="company"
+            name="company"
+            value={form.company}
+            onChange={handleChange}
+            className={inputClasses}
+            placeholder="Acme Corp"
+          />
+        </div>
+        <div className="space-y-2">
+          <label htmlFor="preferredTime" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            When suits you? <span className="normal-case tracking-normal">(optional)</span>
+          </label>
+          <input
+            id="preferredTime"
+            name="preferredTime"
+            value={form.preferredTime}
+            onChange={handleChange}
+            className={inputClasses}
+            placeholder="e.g. Tuesday afternoon, any day after 5pm"
+          />
+        </div>
       </div>
 
       <div className="space-y-2">
@@ -98,11 +139,25 @@ export function ContactForm() {
       </div>
 
       <Button type="submit" variant="premium" size="xl" className="w-full">
-        Send message
+        Book my free hour
       </Button>
       <p className="text-xs text-muted-foreground text-center">
         This opens your email app with everything pre-filled — sent straight to{" "}
         {CONTACT.mainEmail}.
+      </p>
+
+      <div className="flex items-center gap-4 py-1" aria-hidden="true">
+        <span className="h-px flex-1 bg-border" />
+        <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">or</span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
+      <Button asChild type="button" variant="outline" size="xl" className="w-full">
+        <a href={DIRECT_MAILTO}>Skip the form — email us directly</a>
+      </Button>
+      <p className="text-xs text-muted-foreground text-center">
+        One click opens a ready-to-send booking email. No mail app set up? Write to us at{" "}
+        <span className="text-foreground">{CONTACT.mainEmail}</span>.
       </p>
     </form>
   )

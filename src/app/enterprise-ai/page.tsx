@@ -5,9 +5,10 @@ import { CtaBand } from "@/components/layout/CtaBand"
 import { Reveal } from "@/components/motion/reveal"
 
 export const metadata: Metadata = {
-  title: "Enterprise AI",
+  title: "Enterprise AI That Works With Legacy Systems",
   description:
-    "Heliox builds AI for larger organizations — working with legacy systems, across teams and locations, with governance and dependability built in.",
+    "Enterprise AI built for scale: it connects to your legacy systems, works across teams and locations, and comes with governance and audit trails included.",
+  alternates: { canonical: "/enterprise-ai" },
 }
 
 const capabilities = [

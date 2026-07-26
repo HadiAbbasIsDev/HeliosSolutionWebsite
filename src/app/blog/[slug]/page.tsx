@@ -10,7 +10,9 @@ import { Star } from "@/components/motion/star"
 import { TiltCard } from "@/components/motion/tilt-card"
 import { ReadingProgress } from "@/components/motion/reading-progress"
 import { AuthorBadge } from "@/components/blog/author-badge"
+import { JsonLd } from "@/components/seo/json-ld"
 import { blogPosts, getPost, otherPosts, type BlogBlock } from "@/lib/blog"
+import { SITE_URL, SITE_NAME } from "@/lib/site"
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }))
@@ -27,7 +29,16 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, images: [post.image] },
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.dateISO,
+      authors: [post.author.name],
+      images: [post.image],
+    },
+    alternates: { canonical: `/blog/${slug}` },
   }
 }
 
@@ -102,8 +113,34 @@ export default async function BlogPostPage({
   if (!post) notFound()
   const next = otherPosts(post.slug)
 
+  const postUrl = `${SITE_URL}/blog/${post.slug}`
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.dateISO,
+    dateModified: post.dateISO,
+    image: `${SITE_URL}${post.image}`,
+    url: postUrl,
+    author: {
+      "@type": post.author.handle === "media-team" ? "Organization" : "Person",
+      name: post.author.name,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/icon.png`,
+      },
+    },
+    mainEntityOfPage: postUrl,
+  }
+
   return (
     <div>
+      <JsonLd data={blogPostingJsonLd} />
       <ReadingProgress />
 
       <article className="pt-32 md:pt-40">

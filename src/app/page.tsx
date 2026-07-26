@@ -11,6 +11,7 @@ import { Hero3D } from "@/components/three/hero-3d"
 import { DemoDocs } from "@/components/demos/demo-docs"
 import { DemoRoutes } from "@/components/demos/demo-routes"
 import { DemoResearch } from "@/components/demos/demo-research"
+import { FaqSection } from "@/components/layout/FaqSection"
 import { caseStudies, stats, CONTACT } from "@/lib/content"
 import { blogPosts } from "@/lib/blog"
 import { cn } from "@/lib/utils"
@@ -380,6 +381,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ============ FAQ ============ */}
+      <FaqSection />
 
       {/* ============ FINAL CTA ============ */}
       <section className="relative overflow-hidden border-t py-28 md:py-40">

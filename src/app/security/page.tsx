@@ -6,9 +6,10 @@ import { Reveal } from "@/components/motion/reveal"
 import { Marquee } from "@/components/motion/marquee"
 
 export const metadata: Metadata = {
-  title: "Security",
+  title: "AI Data Privacy & Security",
   description:
-    "Security at Heliox Solutions: red-team tested before launch, monitored around the clock, and compliant with SOC 2 and HIPAA. Your data stays yours.",
+    "Your data privacy comes first: your information trains your AI and nobody else's, red-team tested before launch, SOC 2 and HIPAA compliant, monitored 24/7.",
+  alternates: { canonical: "/security" },
 }
 
 const protections = [
